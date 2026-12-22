@@ -1,488 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ملحمة ومشاوي الأجودي المركزية</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Cairo', sans-serif; background: #fff; color: #1a1a1a; direction: rtl; }
-
-  /* NAV */
-  nav {
-    background: #8B0000;
-    padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  }
-  .nav-logo { color: #FFD700; font-size: 1.1rem; font-weight: 900; }
-  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-  .nav-links a { color: #fff; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
-  .nav-links a:hover { color: #FFD700; }
-
-  /* HERO */
-  .hero {
-    background: linear-gradient(135deg, #8B0000 0%, #5a0000 60%, #2c0000 100%);
-    color: #fff;
-    text-align: center;
-    padding: 5rem 2rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  }
-  .hero-badge {
-    display: inline-block;
-    background: rgba(255,215,0,0.2);
-    border: 1px solid #FFD700;
-    color: #FFD700;
-    font-size: 0.85rem;
-    padding: 4px 16px;
-    border-radius: 20px;
-    margin-bottom: 1.5rem;
-  }
-  .hero h1 {
-    font-size: clamp(1.8rem, 5vw, 3rem);
-    font-weight: 900;
-    line-height: 1.3;
-    margin-bottom: 0.5rem;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
-  }
-  .hero h1 span { color: #FFD700; }
-  .hero p {
-    font-size: 1.1rem;
-    color: rgba(255,255,255,0.85);
-    margin-bottom: 2rem;
-    line-height: 1.8;
-  }
-  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .btn-primary {
-    background: #FFD700;
-    color: #5a0000;
-    border: none;
-    padding: 12px 28px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,215,0,0.4); }
-  .btn-outline {
-    background: transparent;
-    color: #fff;
-    border: 2px solid rgba(255,255,255,0.6);
-    padding: 12px 28px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .btn-outline:hover { background: rgba(255,255,255,0.1); }
-
-  /* STATS BAR */
-  .stats-bar {
-    background: #FFD700;
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    flex-wrap: wrap;
-  }
-  .stat-item { text-align: center; }
-  .stat-num { font-size: 1.5rem; font-weight: 900; color: #5a0000; }
-  .stat-label { font-size: 0.8rem; color: #7a3000; font-weight: 600; }
-
-  /* SECTION */
-  section { padding: 4rem 2rem; }
-  .section-header { text-align: center; margin-bottom: 2.5rem; }
-  .section-badge {
-    display: inline-block;
-    background: #FFF3CD;
-    color: #856404;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 4px 14px;
-    border-radius: 20px;
-    margin-bottom: 0.75rem;
-    border: 1px solid #FFEAA7;
-  }
-  .section-header h2 { font-size: 1.8rem; font-weight: 900; color: #1a1a1a; margin-bottom: 0.5rem; }
-  .section-header p { color: #666; font-size: 1rem; }
-
-  /* PRODUCTS */
-  .products-bg { background: #FFF8F8; }
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1.25rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .product-card {
-    background: #fff;
-    border: 1px solid #f0e0e0;
-    border-radius: 16px;
-    padding: 1.5rem 1rem;
-    text-align: center;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    cursor: pointer;
-  }
-  .product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(139,0,0,0.12);
-    border-color: #8B0000;
-  }
-  .product-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
-  .product-card h3 { font-size: 1rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.25rem; }
-  .product-card p { font-size: 0.8rem; color: #888; line-height: 1.5; }
-  .product-tag {
-    display: inline-block;
-    margin-top: 0.5rem;
-    background: #FFF0F0;
-    color: #8B0000;
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 2px 10px;
-    border-radius: 10px;
-  }
-
-  /* GALLERY */
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .gallery-card {
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid #f0e0e0;
-    position: relative;
-  }
-  .gallery-img {
-    width: 100%;
-    height: 160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 4rem;
-    background: linear-gradient(135deg, #FFF8F8, #FFE5E5);
-  }
-  .gallery-label {
-    background: #fff;
-    padding: 0.6rem 1rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #1a1a1a;
-    border-top: 1px solid #f0e0e0;
-  }
-  .gallery-label span { font-size: 0.78rem; color: #888; font-weight: 400; }
-
-  /* WHY US */
-  .why-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.25rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .why-card {
-    background: #fff;
-    border: 1px solid #e8e8e8;
-    border-radius: 14px;
-    padding: 1.5rem;
-    text-align: center;
-  }
-  .why-icon {
-    width: 52px; height: 52px;
-    background: #FFF0F0;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem;
-    margin: 0 auto 1rem;
-  }
-  .why-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; color: #1a1a1a; }
-  .why-card p { font-size: 0.82rem; color: #888; line-height: 1.6; }
-
-  /* CONTACT */
-  .contact-bg { background: #FFF8F8; }
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.5rem;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-  .contact-card {
-    background: #fff;
-    border: 1px solid #f0e0e0;
-    border-radius: 14px;
-    padding: 1.5rem;
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-  }
-  .contact-icon {
-    width: 44px; height: 44px; min-width: 44px;
-    background: #8B0000;
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem;
-  }
-  .contact-card h4 { font-size: 0.85rem; color: #888; margin-bottom: 0.2rem; }
-  .contact-card p { font-size: 0.95rem; font-weight: 700; color: #1a1a1a; line-height: 1.6; }
-
-  /* MAP PLACEHOLDER */
-  .map-placeholder {
-    max-width: 800px;
-    margin: 1.5rem auto 0;
-    background: linear-gradient(135deg, #8B0000, #5a0000);
-    border-radius: 14px;
-    padding: 2rem;
-    text-align: center;
-    color: #fff;
-  }
-  .map-placeholder h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
-  .map-placeholder p { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
-
-  /* FOOTER */
-  footer {
-    background: #1a0000;
-    color: rgba(255,255,255,0.7);
-    text-align: center;
-    padding: 2rem;
-    font-size: 0.85rem;
-  }
-  footer strong { color: #FFD700; }
-
-  /* DIVIDER */
-  .divider {
-    text-align: center;
-    margin: 0;
-    color: #FFD700;
-    font-size: 1.5rem;
-    letter-spacing: 8px;
-  }
-
-  @media (max-width: 600px) {
-    .stats-bar { gap: 1.5rem; }
-    .hero { padding: 3rem 1rem 2.5rem; }
-    .nav-links { gap: 1rem; }
-    .nav-links a { font-size: 0.82rem; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29251f">
+  <meta name="description" content="ملحمة ومشاوي الأجودي المركزية في شفا بدران، عمّان. لحوم ودواجن وتقطيع حسب الطلب.">
+  <title>الأجودي المركزية | ملحمة ومشاوي في عمّان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#29251f;--muted:#71695f;--cream:#f7f3eb;--paper:#fffdf9;--red:#7d3028;--red-dark:#55251f;--gold:#c99a52;--line:#e9e1d5;--radius:18px;--shadow:0 16px 40px rgba(41,37,31,.1)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;color:var(--ink);background:var(--paper);font-family:'Cairo',sans-serif}body[dir=ltr]{font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+    .topline{background:var(--red-dark);color:#f9eee0;padding:7px 0;text-align:center;font-size:.82rem}header{position:sticky;z-index:10;top:0;background:rgba(255,253,249,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:900}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:white;background:var(--red);font-size:1.3rem}.brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:500}.links{display:flex;gap:24px;align-items:center;font-size:.9rem}.links a:hover{color:var(--red)}.lang{border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700}
+    .hero{position:relative;overflow:hidden;color:#fff;background:#211d19 url('https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=2000&q=85') center 53%/cover}.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,20,17,.91),rgba(35,25,20,.75) 53%,rgba(35,25,20,.38))}.hero-inner{position:relative;min-height:540px;display:flex;align-items:center;padding-block:75px}.hero-copy{max-width:680px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#e5bf7d;border:1px solid rgba(229,191,125,.55);background:#29201666;border-radius:99px;padding:7px 13px;font-size:.82rem}h1{font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.17;margin:20px 0 15px}h1 span{color:#e4b66e}.hero p{color:#f0e8df;line-height:1.9;max-width:590px;margin:0 0 25px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;justify-content:center;align-items:center;border-radius:9px;padding:12px 20px;font-weight:700;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn-gold{background:var(--gold);color:#241e17}.btn-clear{color:#fff;border:1px solid rgba(255,255,255,.55);background:#ffffff12}.btn-clear:hover{background:#ffffff24}
+    .highlights{background:var(--cream);border-bottom:1px solid var(--line)}.highlight-row{display:grid;grid-template-columns:repeat(3,1fr);padding-block:19px}.highlight{text-align:center;padding:8px 16px}.highlight+.highlight{border-inline-start:1px solid #ded5c8}.highlight strong{display:block;font-size:1rem}.highlight span{color:var(--muted);font-size:.82rem}
+    section{padding-block:76px}.section-head{text-align:center;margin:0 auto 34px;max-width:680px}.kicker{color:var(--red);font-size:.85rem;font-weight:800}h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:7px 0}.section-head p{color:var(--muted);margin:0;line-height:1.8}.products{background:#fbf8f2}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{overflow:hidden;border:1px solid var(--line);background:#fff;border-radius:var(--radius);transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.card img{display:block;width:100%;height:205px;object-fit:cover;background:#eee}.card-content{padding:18px 20px 21px}.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.75}.tag{display:inline-block;margin-top:13px;padding:4px 10px;border-radius:999px;color:var(--red);background:#f8efeb;font-size:.75rem;font-weight:700}
+    .story{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}.story-photo{width:100%;height:360px;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)}.story h2{margin-top:8px}.story p{color:var(--muted);line-height:1.9}.checks{display:grid;gap:10px;margin-top:20px}.checks span:before{content:'✓';color:var(--red);font-weight:900;margin-inline-end:9px}
+    .gallery{background:#fbf8f2}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.gallery-card{position:relative;overflow:hidden;border-radius:16px;min-height:220px;background:#ddd}.gallery-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}.gallery-card:hover img{transform:scale(1.05)}.gallery-card:after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.78))}.gallery-label{position:absolute;z-index:1;bottom:14px;inset-inline-start:16px;color:#fff;font-weight:800}.gallery-label small{display:block;color:#eee;font-weight:400;font-size:.78rem}
+    .contact{background:var(--cream)}.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}.contact-card .icon{font-size:1.4rem}.contact-card h3{font-size:.95rem;margin:8px 0 3px}.contact-card p{color:var(--muted);font-size:.88rem;line-height:1.7;margin:0}.contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.contact-actions a{font-size:.82rem;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px}.map-link{display:block;margin-top:18px;padding:19px;border-radius:14px;background:var(--red-dark);color:white;text-align:center}.map-link strong{display:block}.map-link span{font-size:.86rem;color:#f0dfcf}
+    footer{background:#211d19;color:#e9dfd2;padding:28px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}footer small{color:#bcb1a4}.foot-name{font-weight:800;color:#e4b66e}
+    @media(max-width:760px){.links{gap:12px}.links a{font-size:.78rem}.hero-inner{min-height:475px;padding-block:55px}.grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr;gap:28px}.story-photo{height:290px}.gallery-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}}
+    @media(max-width:480px){.wrap{width:calc(100% - 28px)}.nav{min-height:66px;gap:9px}.links{gap:9px}.links a{font-size:.7rem}.brand{font-size:.86rem}.brand small{font-size:.64rem}.brand-mark{width:36px;height:36px}.lang{padding:7px 9px;font-size:.78rem}.hero:before{background:linear-gradient(90deg,rgba(24,20,17,.9),rgba(35,25,20,.68))}.hero-inner{min-height:445px}.grid{grid-template-columns:1fr}.card img{height:220px}.gallery-grid{grid-template-columns:1fr 1fr}.gallery-card{min-height:180px}.highlight-row{grid-template-columns:1fr;gap:7px}.highlight+.highlight{border-inline-start:0;border-top:1px solid #ded5c8;padding-top:13px}section{padding-block:55px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
 </head>
-<body>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">🥩 الأجودي المركزية</div>
-  <ul class="nav-links">
-    <li><a href="#products">منتجاتنا</a></li>
-    <li><a href="#gallery">معرض</a></li>
-    <li><a href="#why">لماذا نحن</a></li>
-    <li><a href="#contact">تواصل</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-badge">✦ شفا بدران - عمّان ✦</div>
-  <h1>ملحمة ومشاوي<br><span>الأجودي المركزية</span></h1>
-  <p>
-    وجهتك الأولى للحوم البلدية والمستوردة الطازجة<br>
-    خرفان · عجول · دواجن مبردة · أجود الأصناف
-  </p>
-  <div class="hero-btns">
-    <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تصفح منتجاتنا</button>
-    <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">تواصل معنا</button>
-  </div>
-</div>
-
-<!-- STATS BAR -->
-<div class="stats-bar">
-  <div class="stat-item">
-    <div class="stat-num">١٠٠٪</div>
-    <div class="stat-label">لحوم طازجة يومياً</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">+٢٠</div>
-    <div class="stat-label">سنوات من الخبرة</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">٤ أنواع</div>
-    <div class="stat-label">من اللحوم المختارة</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">يومياً</div>
-    <div class="stat-label">شحنات طازجة</div>
-  </div>
-</div>
-
-<!-- PRODUCTS -->
-<section class="products-bg" id="products">
-  <div class="section-header">
-    <div class="section-badge">🥩 منتجاتنا</div>
-    <h2>تشكيلة متنوعة من أجود اللحوم</h2>
-    <p>نقدم أعلى جودة من اللحوم البلدية والمستوردة والدواجن</p>
-  </div>
-  <div class="products-grid">
-    <div class="product-card">
-      <div class="product-icon">🐑</div>
-      <h3>خرفان بلدية</h3>
-      <p>خرفان طازجة مختارة من أفضل المزارع المحلية</p>
-      <span class="product-tag">بلدي طازج</span>
-    </div>
-    <div class="product-card">
-      <div class="product-icon">🐄</div>
-      <h3>عجول ولحوم بقر</h3>
-      <p>أجود قطع العجول البلدية والمستوردة</p>
-      <span class="product-tag">بلدي & مستورد</span>
-    </div>
-    <div class="product-card">
-      <div class="product-icon">🍗</div>
-      <h3>دواجن طازجة</h3>
-      <p>دجاج وطيور مبردة طازجة يومياً</p>
-      <span class="product-tag">طازج يومياً</span>
-    </div>
-    <div class="product-card">
-      <div class="product-icon">🥩</div>
-      <h3>لحوم مستوردة</h3>
-      <p>أفضل أنواع اللحوم المستوردة عالية الجودة</p>
-      <span class="product-tag">مستورد فاخر</span>
-    </div>
-    <div class="product-card">
-      <div class="product-icon">🌡️</div>
-      <h3>مبردات ومجمدات</h3>
-      <p>لحوم مبردة ومجمدة بأعلى معايير الحفظ</p>
-      <span class="product-tag">محفوظ بعناية</span>
-    </div>
-    <div class="product-card">
-      <div class="product-icon">🔥</div>
-      <h3>مشاوي وقطع</h3>
-      <p>تقطيع مخصص للمشاوي والأكلات الشعبية</p>
-      <span class="product-tag">تقطيع مخصص</span>
-    </div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section id="gallery">
-  <div class="section-header">
-    <div class="section-badge">📸 معرض الصور</div>
-    <h2>جودة تتحدث عن نفسها</h2>
-    <p>أطيب اللحوم وأنضرها من مزرعتنا إلى طاولتك</p>
-  </div>
-  <div class="gallery-grid">
-    <div class="gallery-card">
-      <div class="gallery-img">🐑</div>
-      <div class="gallery-label">خرفان بلدية <br><span>طازجة مختارة يومياً</span></div>
-    </div>
-    <div class="gallery-card">
-      <div class="gallery-img">🐄</div>
-      <div class="gallery-label">عجول ممتازة <br><span>بلدية ومستوردة</span></div>
-    </div>
-    <div class="gallery-card">
-      <div class="gallery-img">🍗</div>
-      <div class="gallery-label">دواجن مبردة <br><span>طازجة ونظيفة</span></div>
-    </div>
-    <div class="gallery-card">
-      <div class="gallery-img">🥩</div>
-      <div class="gallery-label">قطع فاخرة <br><span>أجود الأصناف المستوردة</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY US -->
-<section id="why" style="background: #fff;">
-  <div class="section-header">
-    <div class="section-badge">⭐ لماذا الأجودي</div>
-    <h2>ثقة تمتد لأكثر من عشرين عاماً</h2>
-    <p>نحرص دائماً على تقديم الأجود والأطيب لعائلتك</p>
-  </div>
-  <div class="why-grid">
-    <div class="why-card">
-      <div class="why-icon">🌿</div>
-      <h3>طازج يومياً</h3>
-      <p>شحنات يومية من اللحوم الطازجة مباشرة من المصدر</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon">✅</div>
-      <h3>جودة مضمونة</h3>
-      <p>نختار بعناية أجود القطع وأطيب الأنواع لعملائنا</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon">💰</div>
-      <h3>أسعار منافسة</h3>
-      <p>جودة عالية بأسعار في متناول الجميع</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon">🤝</div>
-      <h3>خدمة متميزة</h3>
-      <p>فريق متخصص لخدمتك وتلبية احتياجاتك</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact-bg" id="contact">
-  <div class="section-header">
-    <div class="section-badge">📍 تواصل معنا</div>
-    <h2>أين نجدنا؟</h2>
-    <p>نسعد بزيارتك وخدمتك في أي وقت</p>
-  </div>
-  <div class="contact-grid">
-    <div class="contact-card">
-      <div class="contact-icon">📍</div>
-      <div>
-        <h4>العنوان</h4>
-        <p>شفا بدران<br>بجانب جنائن الشفا للخضار والفواكه</p>
+<body dir="rtl">
+  <div class="topline"><span data-ar="شفا بدران · عمّان · الأردن" data-en="Shafa Badran · Amman · Jordan">شفا بدران · عمّان · الأردن</span></div>
+  <header><div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Al-Ajoudi Central"><span class="brand-mark">أ</span><span><span data-ar="الأجودي المركزية" data-en="Al-Ajoudi Central">الأجودي المركزية</span><small data-ar="ملحمة ومشاوي" data-en="Butchery & Grill">ملحمة ومشاوي</small></span></a>
+    <nav class="links" aria-label="Main navigation"><a href="#products" data-ar="منتجاتنا" data-en="Products">منتجاتنا</a><a href="#gallery" data-ar="معرض الصور" data-en="Gallery">معرض الصور</a><a href="#about" data-ar="عنّا" data-en="About">عنّا</a><a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a></nav>
+    <button class="lang" id="languageToggle" type="button" aria-label="Switch language">EN</button>
+  </div></header>
+  <main>
+    <section class="hero" id="home"><div class="wrap hero-inner"><div class="hero-copy">
+      <span class="eyebrow" data-ar="✦ نكهة أصيلة من عمّان ✦" data-en="✦ A familiar taste from Amman ✦">✦ نكهة أصيلة من عمّان ✦</span>
+      <h1><span data-ar="اختيارك الطازج" data-en="Fresh picks,">اختيارك الطازج</span><br><span data-ar="لكل سفرة" data-en="for every table">لكل سفرة</span></h1>
+      <p data-ar="ملحمة ومشاوي الأجودي المركزية في شفا بدران. لحوم ودواجن مختارة، مع تجهيز وتقطيع حسب طلبك." data-en="Al-Ajoudi Central Butchery & Grill in Shafa Badran. Selected meats and poultry, prepared and cut to your preference.">ملحمة ومشاوي الأجودي المركزية في شفا بدران. لحوم ودواجن مختارة، مع تجهيز وتقطيع حسب طلبك.</p>
+      <div class="actions"><a class="btn btn-gold" href="#products" data-ar="اكتشف منتجاتنا" data-en="Explore products">اكتشف منتجاتنا</a><a class="btn btn-clear" href="https://wa.me/962782328386" target="_blank" rel="noopener" data-ar="اطلب عبر واتساب" data-en="Order on WhatsApp">اطلب عبر واتساب</a></div>
+    </div></div></section>
+    <div class="highlights"><div class="wrap highlight-row">
+      <div class="highlight"><strong data-ar="تجهيز حسب الطلب" data-en="Prepared to order">تجهيز حسب الطلب</strong><span data-ar="اطلب التقطيع الذي تفضله" data-en="Ask for your preferred cut">اطلب التقطيع الذي تفضله</span></div>
+      <div class="highlight"><strong data-ar="نستقبلك يومياً" data-en="Open daily">نستقبلك يومياً</strong><span data-ar="من ١٠ صباحاً حتى ١٠ مساءً" data-en="10 AM to 10 PM">من ١٠ صباحاً حتى ١٠ مساءً</span></div>
+      <div class="highlight"><strong data-ar="في شفا بدران" data-en="In Shafa Badran">في شفا بدران</strong><span data-ar="عمّان، الأردن" data-en="Amman, Jordan">عمّان، الأردن</span></div>
+    </div></div>
+    <section class="products" id="products"><div class="wrap">
+      <div class="section-head"><span class="kicker" data-ar="من ملحمتنا" data-en="From our butcher shop">من ملحمتنا</span><h2 data-ar="اختر ما يناسب مائدتك" data-en="Find the right choice for your table">اختر ما يناسب مائدتك</h2><p data-ar="تعرّف على أبرز الأصناف، واسألنا عن المتوفر والأسعار." data-en="Browse our selections, then contact us about availability and prices.">تعرّف على أبرز الأصناف، واسألنا عن المتوفر والأسعار.</p></div>
+      <div class="grid">
+        <article class="card"><img src="https://images.unsplash.com/photo-1588347818036-558601350947?auto=format&fit=crop&w=900&q=82" alt="Fresh lamb cuts" loading="lazy"><div class="card-content"><h3 data-ar="خرفان بلدية" data-en="Local lamb">خرفان بلدية</h3><p data-ar="لحوم خراف مختارة، متوفرة بحسب الموسم." data-en="Selected lamb, subject to seasonal availability.">لحوم خراف مختارة، متوفرة بحسب الموسم.</p><span class="tag" data-ar="اسأل عن المتوفر" data-en="Ask what's available">اسأل عن المتوفر</span></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=900&q=82" alt="Fresh beef cuts" loading="lazy"><div class="card-content"><h3 data-ar="لحوم عجل وبقر" data-en="Beef & veal">لحوم عجل وبقر</h3><p data-ar="خيارات متنوعة للاستخدام اليومي والولائم." data-en="A range of options for everyday meals and gatherings.">خيارات متنوعة للاستخدام اليومي والولائم.</p><span class="tag" data-ar="بلدي ومستورد" data-en="Local & imported">بلدي ومستورد</span></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=900&q=82" alt="Poultry selection" loading="lazy"><div class="card-content"><h3 data-ar="دواجن" data-en="Poultry">دواجن</h3><p data-ar="دواجن مبردة، حسب الأصناف المتوفرة." data-en="Chilled poultry, depending on availability.">دواجن مبردة، حسب الأصناف المتوفرة.</p><span class="tag" data-ar="اسأل عن المتوفر" data-en="Ask what's available">اسأل عن المتوفر</span></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=900&q=82" alt="Meat selection" loading="lazy"><div class="card-content"><h3 data-ar="لحوم مستوردة" data-en="Imported meats">لحوم مستوردة</h3><p data-ar="تشكيلة من الأصناف المستوردة حسب التوفر." data-en="A selection of imported meats, subject to availability.">تشكيلة من الأصناف المستوردة حسب التوفر.</p><span class="tag" data-ar="تشكيلة متنوعة" data-en="Varied selection">تشكيلة متنوعة</span></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=82" alt="Grill-ready meat" loading="lazy"><div class="card-content"><h3 data-ar="تحضيرات للمشاوي" data-en="For the grill">تحضيرات للمشاوي</h3><p data-ar="اطلب التجهيز والتقطيع المناسب لوجبتك." data-en="Request preparation and cuts to suit your meal.">اطلب التجهيز والتقطيع المناسب لوجبتك.</p><span class="tag" data-ar="حسب الطلب" data-en="Made to order">حسب الطلب</span></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=82" alt="Grilled food" loading="lazy"><div class="card-content"><h3 data-ar="أفكار للمائدة" data-en="For your table">أفكار للمائدة</h3><p data-ar="خيارات تناسب طبخ البيت وجمعات العائلة." data-en="Selections for home cooking and family gatherings.">خيارات تناسب طبخ البيت وجمعات العائلة.</p><span class="tag" data-ar="تواصل معنا" data-en="Get in touch">تواصل معنا</span></div></article>
       </div>
-    </div>
-    <div class="contact-card">
-      <div class="contact-icon">⏰</div>
-      <div>
-        <h4>أوقات العمل</h4>
-        <p>يومياً من الساعة ٧ صباحاً حتى ١٠ مساءً</p>
-      </div>
-    </div>
-    <div class="contact-card">
-      <div class="contact-icon">📞</div>
-      <div>
-        <h4>للتواصل</h4>
-        <p>اتصل بنا للاستفسار عن الأسعار والتوفر</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="map-placeholder">
-    <h3>📍 شفا بدران - بجانب جنائن الشفا للخضار والفواكه</h3>
-    <p>عمّان، الأردن — سهل الوصول إلينا على الطريق الرئيسي</p>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <strong>ملحمة ومشاوي الأجودي المركزية</strong><br>
-  <span>لبيع اللحوم البلدية والمستوردة والدواجن · شفا بدران · عمّان</span><br><br>
-  <span style="font-size:0.78rem; opacity:0.5">جميع الحقوق محفوظة © ٢٠٢٥</span>
-</footer>
-
+    </div></section>
+    <section class="gallery" id="gallery"><div class="wrap"><div class="section-head"><span class="kicker" data-ar="من المطبخ إلى المائدة" data-en="From kitchen to table">من المطبخ إلى المائدة</span><h2 data-ar="أفكار شهية لوجبتك القادمة" data-en="Inspiration for your next meal">أفكار شهية لوجبتك القادمة</h2><p data-ar="صور توضيحية مرخصة من Unsplash، وليست صوراً فعلية للمحل أو المنتجات." data-en="Illustrative Unsplash photos, not actual photos of the shop or products.">صور توضيحية مرخصة من Unsplash، وليست صوراً فعلية للمحل أو المنتجات.</p></div><div class="gallery-grid">
+      <div class="gallery-card"><img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=82" alt="Meat selection" loading="lazy"><div class="gallery-label"><span data-ar="لحوم مختارة" data-en="Selected cuts">لحوم مختارة</span><small data-ar="اسأل عن المتوفر" data-en="Ask what's available">اسأل عن المتوفر</small></div></div>
+      <div class="gallery-card"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=82" alt="Barbecue meal" loading="lazy"><div class="gallery-label"><span data-ar="جمعات ومشاوي" data-en="Gatherings & grill">جمعات ومشاوي</span><small data-ar="تجهيز حسب طلبك" data-en="Prepared your way">تجهيز حسب طلبك</small></div></div>
+      <div class="gallery-card"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=82" alt="Grilled meat" loading="lazy"><div class="gallery-label"><span data-ar="تقطيع للمشاوي" data-en="Cuts for grilling">تقطيع للمشاوي</span><small data-ar="تواصل معنا للتفاصيل" data-en="Contact us for details">تواصل معنا للتفاصيل</small></div></div>
+      <div class="gallery-card"><img src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=800&q=82" alt="Beef cuts" loading="lazy"><div class="gallery-label"><span data-ar="اختيارات متنوعة" data-en="A varied selection">اختيارات متنوعة</span><small data-ar="حسب الأصناف المتوفرة" data-en="Subject to availability">حسب الأصناف المتوفرة</small></div></div>
+    </div></div></section>
+    <section id="about"><div class="wrap story"><img class="story-photo" src="https://images.unsplash.com/photo-1542834369-f10ebf06d3e0?auto=format&fit=crop&w=1200&q=85" alt="Butcher shop counter" loading="lazy"><div><span class="kicker" data-ar="أهلاً بك عند الأجودي" data-en="Welcome to Al-Ajoudi">أهلاً بك عند الأجودي</span><h2 data-ar="خدمة قريبة، واختيار على ذوقك" data-en="Friendly service, your way">خدمة قريبة، واختيار على ذوقك</h2><p data-ar="نستقبلك في شفا بدران، ونساعدك في اختيار الصنف والتقطيع المناسبين لوجبتك. تواصل معنا للاستفسار عن الأصناف المتوفرة والأسعار." data-en="Visit us in Shafa Badran. Our team can help you choose the right selection and cut for your meal. Contact us to ask about availability and prices.">نستقبلك في شفا بدران، ونساعدك في اختيار الصنف والتقطيع المناسبين لوجبتك. تواصل معنا للاستفسار عن الأصناف المتوفرة والأسعار.</p><div class="checks"><span data-ar="أصناف بلدية ومستوردة" data-en="Local and imported selections">أصناف بلدية ومستوردة</span><span data-ar="تقطيع وتجهيز حسب الطلب" data-en="Cuts and preparation to order">تقطيع وتجهيز حسب الطلب</span><span data-ar="نستقبلك يومياً من ١٠ صباحاً حتى ١٠ مساءً" data-en="Open daily, 10 AM–10 PM">نستقبلك يومياً من ١٠ صباحاً حتى ١٠ مساءً</span></div></div></div></section>
+    <section class="contact" id="contact"><div class="wrap"><div class="section-head"><span class="kicker" data-ar="تفضل بزيارتنا" data-en="Come visit us">تفضل بزيارتنا</span><h2 data-ar="نحن في شفا بدران" data-en="Find us in Shafa Badran">نحن في شفا بدران</h2><p data-ar="اتصل أو راسلنا للاستفسار عن الأصناف والأسعار." data-en="Call or message us about selections and prices.">اتصل أو راسلنا للاستفسار عن الأصناف والأسعار.</p></div><div class="contact-grid">
+      <div class="contact-card"><div class="icon">📍</div><h3 data-ar="العنوان" data-en="Address">العنوان</h3><p data-ar="شفا بدران، بجانب جنائن الشفا للخضار والفواكه، عمّان، الأردن." data-en="Shafa Badran, next to Jana'in Al-Shafa Produce, Amman, Jordan.">شفا بدران، بجانب جنائن الشفا للخضار والفواكه، عمّان، الأردن.</p><div class="contact-actions"><a href="https://www.google.com/maps/search/?api=1&query=Jana%27in+Al+Shafa+Shafa+Badran+Amman+Jordan" target="_blank" rel="noopener" data-ar="افتح الموقع على الخرائط" data-en="Open in Maps">افتح الموقع على الخرائط</a></div></div>
+      <div class="contact-card"><div class="icon">🕒</div><h3 data-ar="أوقات العمل" data-en="Opening hours">أوقات العمل</h3><p data-ar="يومياً من ١٠ صباحاً حتى ١٠ مساءً" data-en="Daily, 10 AM to 10 PM">يومياً من ١٠ صباحاً حتى ١٠ مساءً</p></div>
+      <div class="contact-card"><div class="icon">📞</div><h3 data-ar="اتصل أو راسل واتساب" data-en="Call or WhatsApp">اتصل أو راسل واتساب</h3><p dir="ltr"><a href="tel:+962782328386">0782328386</a></p><div class="contact-actions"><a href="tel:+962782328386" data-ar="اتصل الآن" data-en="Call now">اتصل الآن</a><a href="https://wa.me/962782328386" target="_blank" rel="noopener" data-ar="راسلنا على واتساب" data-en="Message on WhatsApp">راسلنا على واتساب</a></div></div>
+    </div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Jana%27in+Al+Shafa+Shafa+Badran+Amman+Jordan" target="_blank" rel="noopener"><strong data-ar="شفا بدران · عمّان" data-en="Shafa Badran · Amman">شفا بدران · عمّان</strong><span data-ar="بجانب جنائن الشفا للخضار والفواكه — اضغط لفتح الخرائط" data-en="Next to Jana'in Al-Shafa Produce — open directions">بجانب جنائن الشفا للخضار والفواكه — اضغط لفتح الخرائط</span></a></div></section>
+  </main>
+  <footer><div class="wrap foot"><div><div class="foot-name" data-ar="ملحمة ومشاوي الأجودي المركزية" data-en="Al-Ajoudi Central Butchery & Grill">ملحمة ومشاوي الأجودي المركزية</div><small data-ar="شفا بدران · عمّان · الأردن" data-en="Shafa Badran · Amman · Jordan">شفا بدران · عمّان · الأردن</small></div><small>© <span id="year"></span> <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span></small></div></footer>
+  <script>
+    const toggle=document.getElementById('languageToggle');let language='ar';
+    toggle.addEventListener('click',()=>{language=language==='ar'?'en':'ar';document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';document.body.dir=language==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.dataset[language]});toggle.textContent=language==='ar'?'EN':'عربي';toggle.setAttribute('aria-label',language==='ar'?'Switch to English':'التبديل إلى العربية')});
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
